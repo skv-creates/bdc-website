@@ -451,6 +451,26 @@ async function galleryImages(urls, slug) {
   return out;
 }
 
+/**
+ * The Slug column, lower-cased. URLs on this site are case-sensitive, so a
+ * Slug typed as "...-ethical-AI-2026" would publish an address whose
+ * lower-case twin 404s, and the address is permanent once it has shipped. The
+ * column stays the editor's, so a mixed-case value is warned about rather
+ * than rewritten there.
+ */
+function urlSlug(raw, nameBg) {
+  const value = (raw || "").trim();
+  if (!value) return "";
+  const lower = value.toLowerCase();
+  if (lower !== value) {
+    console.warn(
+      `[events] "${nameBg}" has Slug "${value}" — publishing it as "${lower}". ` +
+        `Lower-case the Slug column so Notion and the site agree.`,
+    );
+  }
+  return lower;
+}
+
 /** Only reached when the Slug column is empty — see the note on slugify. */
 function fallbackSlug(row, nameBg, nameEn) {
   const derived = slugify(nameBg) || slugify(nameEn) || row.id.replace(/-/g, "").slice(0, 12);
@@ -491,7 +511,7 @@ const events = rows
       // Slug column first: it is the only thing here that is allowed to
       // decide a URL. The title-derived fallback is for a row nobody has
       // filled in yet, and it warns rather than doing it quietly.
-      slug: text(row, "Slug") || fallbackSlug(row, nameBg, nameEn),
+      slug: urlSlug(text(row, "Slug"), nameBg) || fallbackSlug(row, nameBg, nameEn),
       date,
       type: FORMAT[select(row, "Формат")] ?? "live",
       location: text(row, "Локация"),
