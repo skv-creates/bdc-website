@@ -34,8 +34,8 @@ export type InitiativeDetail = {
   leadAction?: { label: string; href: string };
   /**
    * Bold statement opening the block under the cover (Figma 737:3125, Отвъд
-   * бариерите). That frame sets the whole block in body-medium, so when this
-   * is present `body` renders at t-body-lg as well.
+   * бариерите). Same t-body size as `body`, bold — see the note in
+   * InitiativeOverlayContent on why the frame's 24px was not kept.
    */
   bodyIntro?: string;
   /** Paragraphs under the cover image. Here and in `feature`, `process` and

@@ -181,14 +181,15 @@ export function InitiativeOverlayContent({
           {/* Body copy occupies the left column only; the right stays empty, as
               in the design. */}
           <div className={twoUp}>
-            <div className={`flex flex-col ${d.bodyIntro ? "gap-6" : "gap-5"}`}>
-              {/* Bold opening statement (737:3125). That frame sets the whole
-                  block in body-medium, so the paragraphs under it take
-                  t-body-lg too — 24px bold over 20px regular reads as two
-                  unrelated blocks, not one statement and its argument. */}
-              {d.bodyIntro && <p className="t-body-lg font-bold">{d.bodyIntro}</p>}
+            <div className="flex flex-col gap-5">
+              {/* Bold opening statement (737:3125). The frame draws that block
+                  in body-medium, but every other initiative page sets it in
+                  t-body (327:1167 is body-default), and shipping it at 24px
+                  made the page read as a different template. It stays the
+                  site's body size, bold where the frame is bold. */}
+              {d.bodyIntro && <p className="t-body font-bold">{d.bodyIntro}</p>}
               {d.body.map((p) => (
-                <p key={p} className={d.bodyIntro ? "t-body-lg" : "t-body"}>
+                <p key={p} className="t-body">
                   {withEmphasis(p)}
                 </p>
               ))}
