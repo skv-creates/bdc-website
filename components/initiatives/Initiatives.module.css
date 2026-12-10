@@ -72,15 +72,19 @@
   transition: height 120ms ease-out, background-color 120ms ease-out;
 }
 
-/* Hover thickens the rule; selection also turns it brand rose. Thickness is the
-   affordance, colour is the state, so the two never read as the same thing. */
+/* Hover thickens the rule; selection also turns it burgundy. Thickness is the
+   affordance, colour is the state, so the two never read as the same thing.
+   Burgundy, not brand rose: the rule is the only thing that tells the selected
+   item from the rest, so it is a UI component under WCAG 1.4.11 and needs 3:1
+   against the page. Rose on white is about 1.9:1; burgundy is 10.9:1 (the
+   same reasoning as the focus ring in base.css). */
 .navButton:hover .navRule::before {
   height: 4px;
 }
 
 .navButtonActive .navRule::before {
   height: 4px;
-  background: var(--color-brand);
+  background: var(--bdc-burgundy);
 }
 
 /* ── The copy block, stacked ────────────────────────────────────────────────
@@ -187,7 +191,7 @@
 
 .cardRule {
   /* Constant 4px box so the label under it never shifts; the line inside
-     grows from hairline to the full brand bar. */
+     grows from hairline to the full burgundy bar. */
   position: relative;
   height: 4px;
   margin-bottom: 7px;
@@ -200,9 +204,11 @@
   background: var(--color-border);
   transition: height 120ms ease-out, background-color 120ms ease-out;
 }
+/* Burgundy for the same 1.4.11 reason as .navButtonActive above: the bar is
+   the in-view state's only signal. */
 .card[data-focus="in"] .cardRule::after {
   height: 4px;
-  background: var(--color-brand);
+  background: var(--bdc-burgundy);
 }
 
 @media (max-width: 1023px) {

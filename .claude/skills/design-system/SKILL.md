@@ -91,7 +91,7 @@ and reworked.)
   the ordinary 24px gutter. (Both a 128px and a 48px invented gap were
   rejected before the frame's real answer was read.)
 - The top rule is a constant 4px box whose inner line flips: 1px hairline
-  at rest → 4px brand bar when the card is in focus/in view
+  at rest → 4px burgundy bar when the card is in focus/in view (WCAG 1.4.11 — rose on white is under 2:1)
   (`data-focus`, see `Initiatives.module.css .cardRule`).
 - Title `t-h03` with a stretched link (`after:absolute after:inset-0`),
   never an `<a>` inside an `<a>`; the visible CTA is a **tertiary** Button

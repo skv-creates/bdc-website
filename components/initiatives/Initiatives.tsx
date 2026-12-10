@@ -471,7 +471,7 @@ export function Card({
 }) {
   /**
    * The track's cards are one colour, not the three-colour rotation: grey at
-   * rest, brand rose while fully in view — the track's IntersectionObserver
+   * rest, burgundy while fully in view — the track's IntersectionObserver
    * drives that through data-focus (see .card in the module CSS). The fluid
    * grid variant keeps the rotation; slotStyle also carries --p1/--p2/--p3,
    * which the pattern tile needs.
