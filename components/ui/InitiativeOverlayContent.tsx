@@ -22,6 +22,7 @@
  * today) fall back to the short card copy, so adding one to the carousel never
  * requires writing long-form content first.
  */
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { InitiativeActions } from "@/components/partner/InitiativeActions";
@@ -37,6 +38,19 @@ function Accent() {
       aria-hidden
     />
   );
+}
+
+/**
+ * `**like this**` in authored copy becomes <strong>. Отвъд бариерите
+ * (737:3135, 737:3154, 737:3191) bolds one sentence in the middle of a run of
+ * paragraphs and a phrase at the start of another, which a per-paragraph flag
+ * cannot express. Nothing else is parsed — a link in prose goes through
+ * Button, as everywhere on the site.
+ */
+function withEmphasis(text: string): ReactNode {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
 }
 
 export function InitiativeOverlayContent({
@@ -87,7 +101,12 @@ export function InitiativeOverlayContent({
           inPage ? "pt-16 lg:pt-[120px]" : "pt-16 lg:pt-20"
         }`}
       >
-        <h1 className="t-h01 max-w-[732px]">{initiative.title}</h1>
+        {/* The frames size the title box to hug its lines: 732 on Policy Lab
+            (327:1150), 819 on Отвъд бариерите (737:3108), whose first line
+            „Отвъд бариерите:" is 749px wide and broke into five lines under the
+            old 732 cap. 819 wraps every other title exactly as before — none
+            of them has a line between 732 and 819 wide. */}
+        <h1 className="t-h01 max-w-[819px]">{initiative.title}</h1>
 
         <div className="flex items-center gap-3">
           <Accent />
@@ -162,10 +181,15 @@ export function InitiativeOverlayContent({
           {/* Body copy occupies the left column only; the right stays empty, as
               in the design. */}
           <div className={twoUp}>
-            <div className="flex flex-col gap-5">
+            <div className={`flex flex-col ${d.bodyIntro ? "gap-6" : "gap-5"}`}>
+              {/* Bold opening statement (737:3125). That frame sets the whole
+                  block in body-medium, so the paragraphs under it take
+                  t-body-lg too — 24px bold over 20px regular reads as two
+                  unrelated blocks, not one statement and its argument. */}
+              {d.bodyIntro && <p className="t-body-lg font-bold">{d.bodyIntro}</p>}
               {d.body.map((p) => (
-                <p key={p} className="t-body">
-                  {p}
+                <p key={p} className={d.bodyIntro ? "t-body-lg" : "t-body"}>
+                  {withEmphasis(p)}
                 </p>
               ))}
             </div>
@@ -196,7 +220,7 @@ export function InitiativeOverlayContent({
               {d.feature.intro && <p className="t-body-lg pb-3 font-bold">{d.feature.intro}</p>}
               {d.feature.paragraphs.map((p) => (
                 <p key={p} className="t-body-lg">
-                  {p}
+                  {withEmphasis(p)}
                 </p>
               ))}
 
@@ -211,6 +235,12 @@ export function InitiativeOverlayContent({
                   ))}
                 </ul>
               )}
+
+              {/* Ruled rows of the feature's own (742:3312) — the "from → to"
+                  shifts on Отвъд бариерите. Same nested placement as below;
+                  a separate field because that page also keeps a full-width
+                  checklist of its own further down. */}
+              {d.feature.rows && <ChecklistRows rows={d.feature.rows} className="pt-2" />}
 
               {/* Nested placement (373:4473): the rows continue the sentence
                   above them, so they stay inside this column instead of
@@ -227,14 +257,42 @@ export function InitiativeOverlayContent({
             </div>
           )}
 
-          {/* Full-width placement — the default. See ChecklistRows. */}
+          {/* Full-width placement — the default. See ChecklistRows. The rows
+              start where the headings start: col 2 inside the overlay, whose
+              col 1 is the gutter, but col 1 on the page, where the shell
+              already supplies the gutter (327:1174 and 737:3141 both sit at
+              x=0 of the 1056 column). Indenting them on the page too left the
+              list one column adrift of the question above it. */}
           {!d.checklistInFeature && (
             <div className="bdc-grid pb-12">
               <ChecklistRows
                 rows={d.checklist}
-                className="col-span-full lg:col-start-2 lg:col-span-10"
+                className={inPage ? "col-span-full" : "col-span-full lg:col-start-2 lg:col-span-10"}
               />
             </div>
+          )}
+
+          {/* "How we work" (737:3149 → 737:3153): a heading row on its own —
+              left half, right empty, like the checklist question — then two
+              body-medium columns under it with the 24px paragraph rhythm of
+              the feature column. */}
+          {d.process && (
+            <>
+              <div className={`${twoUp} py-12 lg:py-20`}>
+                <h2 className="t-h02">{d.process.heading}</h2>
+              </div>
+              <div className={`${twoUp} pb-12`}>
+                {d.process.columns.map((column, i) => (
+                  <div key={i} className="flex flex-col gap-6">
+                    {column.map((p) => (
+                      <p key={p} className="t-body-lg">
+                        {withEmphasis(p)}
+                      </p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </>
           )}
 
           {/* Second feature block, closing the argument (355:3316). Same two-up
@@ -249,7 +307,7 @@ export function InitiativeOverlayContent({
               <div className="flex flex-col items-start gap-6 lg:pt-[72px]">
                 {d.featureClosing.paragraphs.map((p) => (
                   <p key={p} className="t-body-lg">
-                    {p}
+                    {withEmphasis(p)}
                   </p>
                 ))}
                 {d.featureClosing.action && (

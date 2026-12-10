@@ -32,7 +32,15 @@ export type InitiativeDetail = {
   /** Button between the intro columns and the cover (Figma 355:3586). Where an
       initiative has a home of its own, this is the way out to it. */
   leadAction?: { label: string; href: string };
-  /** Paragraphs under the cover image. */
+  /**
+   * Bold statement opening the block under the cover (Figma 737:3125, Отвъд
+   * бариерите). That frame sets the whole block in body-medium, so when this
+   * is present `body` renders at t-body-lg as well.
+   */
+  bodyIntro?: string;
+  /** Paragraphs under the cover image. Here and in `feature`, `process` and
+      `featureClosing` a paragraph may carry `**inline bold**` — the frame bolds
+      a phrase or a closing sentence inside otherwise regular copy. */
   body: string[];
   feature: {
     label: string;
@@ -48,6 +56,14 @@ export type InitiativeDetail = {
      * figures on Дизайн зрялост — so they are a plain <ul> inside the column.
      */
     bullets?: string[];
+    /**
+     * Ruled rows closing the feature column (742:3312) — the "from → to" shifts
+     * on Отвъд бариерите. Rendered with ChecklistRows, nested the way
+     * `checklistInFeature` nests them. A field of its own because that page has
+     * both: these inside the feature, and a full-width `checklist` of its own
+     * under `checklistHeading`.
+     */
+    rows?: string[];
   };
   /** Question introducing the checklist. Omit where the list follows straight
       on from the feature text instead of from a question of its own. */
@@ -62,6 +78,12 @@ export type InitiativeDetail = {
    * section.
    */
   checklistInFeature?: boolean;
+  /**
+   * "How we work" (737:3149 → 737:3153): a heading row on its own, then two
+   * body-medium columns under it. Sits between the checklist and
+   * `featureClosing`.
+   */
+  process?: { heading: string; columns: [string[], string[]] };
   /** A second feature block below the checklist (Figma 355:3316). Same shape as
       `feature`, closing the argument rather than opening it. */
   featureClosing?: {
@@ -669,6 +691,109 @@ const bg = {
             text: "Инициативи като тази съществуват благодарение на хора, които даряват време, знания и енергия.",
             cta: { label: "Включи се в проект", href: "/bg/volunteer" },
             creditLabel: "Екипът зад\n„Дизайн зрялост“",
+            members: [
+              "dobra-slavkova",
+              "stefi-peykova-krishnan",
+              "radina-doneva",
+              "zinaida-iller",
+            ],
+          },
+        },
+      },
+      {
+        slug: "beyond-barriers",
+        // Cut to the window the frame shows (737:3120 — a ~1.26× zoom on the
+        // 4096×2731 original, panned to the open book), so the shared hero
+        // needs no focal point of its own.
+        cover: { src: "/figma/initiatives/beyond-barriers-hero.jpg", alt: "Две жени държат отворена книга с надпис „Make Your Mark on the World“ над маса с материали на Българския дизайн съвет" },
+        label: "Общество",
+        title: "Отвъд бариерите: универсален дизайн и достъпност",
+        text:
+          "Дизайнът оформя света. Достъпността определя за кого този свят е " +
+          "отворен. Чрез универсален дизайн, участие и изграждане на практически " +
+          "капацитет работим достъпността да се превърне от изискване в " +
+          "естествен критерий за качество.",
+        pattern: 4,
+        // Figma 701:3089 ("Accessibility").
+        detail: {
+          lead: "Дизайнът оформя света. Достъпността определя за кого този свят е отворен.",
+          columns: [
+            [
+              "Бариерите не са характеристика на хората. Те възникват, когато системи, услуги, среда и информация са проектирани без достатъчно разбиране за човешкото разнообразие.",
+              "Целта ни е да променим момента, в който България мисли за достъпността — от корекция в края към принцип, който определя решенията от самото начало.",
+            ],
+            [
+              "Чрез универсален дизайн, участие и изграждане на практически капацитет работим достъпността да се превърне от изискване в естествен критерий за качество.",
+              "Равноправното участие не започва с човека, който трябва да преодолее бариера. Започва с решенията, които са я създали.",
+            ],
+          ],
+          bodyIntro: "Човекът не трябва да се адаптира към система, която не е проектирана да го включва.",
+          body: [
+            "Защото равноправното участие не трябва да зависи от способността на човек да преодолява бариери, които изобщо не е трябвало да съществуват. Когато при проектиране пренебрегнем човешкото разнообразие, създаваме бариери. Когато го поставим в основата на решенията, можем да създаваме системи, които се адаптират към хората, а не обратното.",
+          ],
+          // The frame's primary carries ↗, i.e. an off-site sign-up, but names
+          // no destination. Until one exists it goes to the volunteer page —
+          // internal, hence →. Swap the href (and the arrow) when the form lands.
+          actions: [
+            { label: "Искам да участвам →", href: "/bg/volunteer" },
+            { label: "Партнирай с нас", href: "/bg/partner?re=beyond-barriers", variant: "secondary" },
+          ],
+          feature: {
+            label: "Промяната, която преследваме",
+            heading: "Достойнство за всеки от самото начало.",
+            paragraphs: [
+              "Да имаш достъп означава повече от това да можеш да използваш дадена услуга или среда. Означава да можеш да действаш самостоятелно, да правиш избор, да запазиш личното си пространство и да участваш в обществото при равноправни условия.",
+              "Когато тези възможности не са предвидени, хората се сблъскват с ненужна зависимост, ограничения и изключване.",
+              "Достъпността твърде често влиза в процеса като проверка или корекция на вече създадено решение. Така откриваме и поправяме бариери, които е било възможно да предотвратим.",
+              "**Универсалният дизайн променя началната точка.**",
+              "Различните начини, по които хората виждат, чуват, движат се, разбират, общуват и взаимодействат, се вземат предвид още при определянето на проблема и създаването на решението.",
+            ],
+            rows: [
+              "От проверка → към проектиране",
+              "От съответствие → към качество",
+              "От „средния потребител“ → към човешкото разнообразие",
+              "От консултиране накрая → към участие от самото начало",
+              "От единични корекции → към устойчив организационен капацитет",
+            ],
+          },
+          checklistHeading: "Фокусът ни е върху това как достъпността става част от самия дизайн",
+          checklist: [
+            "Общи дизайн стандарти и практически насоки за достъпност и приобщаване.",
+            "Публични услуги, проектирани за реалното човешко разнообразие.",
+            "Физическа и дигитална среда, мислени като едно достъпно преживяване.",
+            "Прякото преживяване на бариерите като част от създаването на решенията.",
+            "Хората, които срещат бариери, като съавтори на решенията.",
+            "Достъпност, заложена още в заданията, планирането и обществените поръчки.",
+            "От отделни казуси към устойчив капацитет, модели и знание, градящи екосистема.",
+          ],
+          process: {
+            heading: "Как работим",
+            columns: [
+              [
+                "Хората трябва да имат реална роля в решенията, които ги засягат. В България вече има организации, специалисти и общности с ценен опит в областта на достъпността. Но знанията, компетенциите и възможностите за промяна често остават разделени.",
+                "**Нашата роля е да създадем мост,** свързващ хората, които срещат бариери, с експерти, дизайн специалисти, институции, бизнес, образование и граждански организации.",
+              ],
+              [
+                "Работим по реални казуси, като изследваме причините за възникването на бариерите. Превръщаме наученото в практически насоки, приложими модели и знания, които могат да бъдат използвани и отвъд конкретния проект.",
+                "Така всяка промяна може да остави след себе си не само по-достъпно решение, но и по-силен капацитет за предотвратяване на следващите бариери.",
+              ],
+            ],
+          },
+          featureClosing: {
+            label: "Какво променяме",
+            heading: "Да направим следващата стъпка заедно.",
+            paragraphs: [
+              "Представлявате институция или организация, която иска да подобри достъпността на своите услуги, информация или среда?",
+              "Имате конкретен проблем, който изисква съвместна работа между хора с пряк опит, специалисти и организации?",
+              "Можем да започнем с един реален казус: да разберем къде възникват бариерите, какви са причините за тях и кои промени биха имали най-голямо значение за хората.",
+              "**Заедно можем да превърнем отделните подобрения в устойчива практика и по-достъпна среда за всички.**",
+            ],
+          },
+          team: {
+            heading: "Да създадем заедно с(ъ)вета",
+            text: "Инициативи като тази съществуват благодарение на хора, които даряват време, знания и енергия.",
+            cta: { label: "Включи се в проект", href: "/bg/volunteer" },
+            creditLabel: "Екипът зад\n„Отвъд бариерите“",
             members: [
               "dobra-slavkova",
               "stefi-peykova-krishnan",
@@ -1611,6 +1736,104 @@ const en: typeof bg = {
             text: "Initiatives like this one exist thanks to people who give their time, knowledge and energy.",
             cta: { label: "Join a project", href: "/en/volunteer" },
             creditLabel: "The team behind\n“Design Maturity”",
+            members: [
+              "dobra-slavkova",
+              "stefi-peykova-krishnan",
+              "radina-doneva",
+              "zinaida-iller",
+            ],
+          },
+        },
+      },
+      {
+        slug: "beyond-barriers",
+        // See the bg entry — the file is cut to the design's window.
+        cover: { src: "/figma/initiatives/beyond-barriers-hero.jpg", alt: "Two women holding open a book that reads “Make Your Mark on the World” over a table of Bulgarian Design Council materials" },
+        label: "Society",
+        title: "Beyond Barriers: Universal Design and Accessibility",
+        text:
+          "Design shapes the world. Accessibility decides who that world is " +
+          "open to. Through universal design, participation and practical " +
+          "capacity building, we work to turn accessibility from a requirement " +
+          "into a natural measure of quality.",
+        pattern: 4,
+        // Figma 701:3089 ("Accessibility").
+        detail: {
+          lead: "Design shapes the world. Accessibility decides who that world is open to.",
+          columns: [
+            [
+              "Barriers are not a characteristic of people. They arise when systems, services, environments and information are designed without enough understanding of human diversity.",
+              "Our goal is to change the moment at which Bulgaria thinks about accessibility — from a correction at the end to a principle that shapes decisions from the very start.",
+            ],
+            [
+              "Through universal design, participation and practical capacity building, we work to turn accessibility from a requirement into a natural measure of quality.",
+              "Equal participation does not begin with the person who has to overcome a barrier. It begins with the decisions that created it.",
+            ],
+          ],
+          bodyIntro: "People should not have to adapt to a system that was not designed to include them.",
+          body: [
+            "Because equal participation should never depend on a person's ability to overcome barriers that need not have existed at all. When we overlook human diversity in design, we create barriers. When we place it at the heart of our decisions, we can build systems that adapt to people, rather than the other way round.",
+          ],
+          actions: [
+            { label: "I want to take part →", href: "/en/volunteer" },
+            { label: "Partner with us", href: "/en/partner?re=beyond-barriers", variant: "secondary" },
+          ],
+          feature: {
+            label: "The change we are after",
+            heading: "Dignity for everyone, from the very start.",
+            paragraphs: [
+              "Having access means more than being able to use a given service or environment. It means being able to act independently, make choices, keep your privacy and take part in society on equal terms.",
+              "When these possibilities are not designed in, people face needless dependence, limitation and exclusion.",
+              "Accessibility too often enters the process as a check or a fix applied to a solution that already exists. That is how we end up finding and repairing barriers we could have prevented.",
+              "**Universal design changes the starting point.**",
+              "The different ways people see, hear, move, understand, communicate and interact are taken into account while the problem is still being defined and the solution is still being shaped.",
+            ],
+            rows: [
+              "From checking → to designing",
+              "From compliance → to quality",
+              "From the “average user” → to human diversity",
+              "From consultation at the end → to participation from the start",
+              "From one-off fixes → to lasting organisational capacity",
+            ],
+          },
+          checklistHeading: "Our focus is on how accessibility becomes part of design itself",
+          checklist: [
+            "Shared design standards and practical guidance on accessibility and inclusion.",
+            "Public services designed for real human diversity.",
+            "Physical and digital environments conceived as one accessible experience.",
+            "Lived experience of barriers as part of how solutions are made.",
+            "People who encounter barriers as co-authors of the solutions.",
+            "Accessibility built into briefs, planning and public procurement from the outset.",
+            "From individual cases to lasting capacity, models and knowledge that build an ecosystem.",
+          ],
+          process: {
+            heading: "How we work",
+            columns: [
+              [
+                "People must have a real role in the decisions that affect them. Bulgaria already has organisations, specialists and communities with valuable experience in accessibility. But the knowledge, the skills and the opportunities for change too often remain apart.",
+                "**Our role is to build a bridge** connecting people who encounter barriers with experts, design specialists, institutions, business, education and civil society organisations.",
+              ],
+              [
+                "We work on real cases, investigating why barriers arise in the first place. We turn what we learn into practical guidance, applicable models and knowledge that can be used beyond the individual project.",
+                "That way every change can leave behind not only a more accessible solution, but also a stronger capacity to prevent the next barrier.",
+              ],
+            ],
+          },
+          featureClosing: {
+            label: "What we change",
+            heading: "Let's take the next step together.",
+            paragraphs: [
+              "Do you represent an institution or organisation that wants to make its services, information or environment more accessible?",
+              "Do you have a specific problem that calls for people with lived experience, specialists and organisations to work on it together?",
+              "We can start with one real case: understanding where the barriers arise, what causes them, and which changes would matter most to people.",
+              "**Together we can turn individual improvements into lasting practice and a more accessible environment for everyone.**",
+            ],
+          },
+          team: {
+            heading: "Let's build the council together",
+            text: "Initiatives like this one exist thanks to people who give their time, knowledge and energy.",
+            cta: { label: "Join a project", href: "/en/volunteer" },
+            creditLabel: "The team behind\n“Beyond Barriers”",
             members: [
               "dobra-slavkova",
               "stefi-peykova-krishnan",

@@ -24,6 +24,7 @@ export const PARTNER_TOPICS = [
   "bulgaria-by-design",
   "future-makers-lab",
   "design-maturity",
+  "beyond-barriers",
 ] as const;
 
 export type PartnerTopic = (typeof PARTNER_TOPICS)[number];
@@ -81,6 +82,7 @@ export const PARTNER_COPY: Record<
         "bulgaria-by-design": "България чрез Дизайн",
         "future-makers-lab": "Създатели на бъдещето",
         "design-maturity": "Дизайн зрялост",
+        "beyond-barriers": "Отвъд бариерите",
       },
       message: "Съобщение",
       submit: "Изпрати запитване",
@@ -127,6 +129,7 @@ export const PARTNER_COPY: Record<
         "bulgaria-by-design": "Bulgaria by Design",
         "future-makers-lab": "Future Makers Lab",
         "design-maturity": "Design Maturity",
+        "beyond-barriers": "Beyond Barriers",
       },
       message: "Message",
       submit: "Send enquiry",
