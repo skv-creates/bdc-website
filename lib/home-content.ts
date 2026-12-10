@@ -149,7 +149,14 @@ export type Initiative = {
       breaks any link already sent out. */
   slug: string;
   label: string;
+  /** The page title: h1, <title>, Open Graph, JSON-LD. */
   title: string;
+  /**
+   * The name the initiative goes by in lists — mega menu, carousel, archive —
+   * where the full title would run to two lines (Отвъд бариерите carries a
+   * subtitle after the colon). Falls back to `title`.
+   */
+  shortTitle?: string;
   text: string;
   pattern: 1 | 2 | 3 | 4;
   cta?: { label: string; href: string };
@@ -708,6 +715,7 @@ const bg = {
         cover: { src: "/figma/initiatives/beyond-barriers-hero.jpg", alt: "Две жени държат отворена книга с надпис „Make Your Mark on the World“ над маса с материали на Българския дизайн съвет" },
         label: "Общество",
         title: "Отвъд бариерите: универсален дизайн и достъпност",
+        shortTitle: "Отвъд бариерите",
         text:
           "Дизайнът оформя света. Достъпността определя за кого този свят е " +
           "отворен. Чрез универсален дизайн, участие и изграждане на практически " +
@@ -1751,6 +1759,7 @@ const en: typeof bg = {
         cover: { src: "/figma/initiatives/beyond-barriers-hero.jpg", alt: "Two women holding open a book that reads “Make Your Mark on the World” over a table of Bulgarian Design Council materials" },
         label: "Society",
         title: "Beyond Barriers: Universal Design and Accessibility",
+        shortTitle: "Beyond Barriers",
         text:
           "Design shapes the world. Accessibility decides who that world is " +
           "open to. Through universal design, participation and practical " +

@@ -318,7 +318,7 @@ function InitiativesShowcase({
             >
               <h3 className="t-h03">
                 <a href={href(it)} className="hover:underline">
-                  {it.title}
+                  {it.shortTitle ?? it.title}
                 </a>
               </h3>
               <p className="t-body">{it.text}</p>
@@ -435,7 +435,7 @@ function InitiativesShowcase({
                   >
                     <span className={styles.navRule} />
                     <span className="t-caption mt-[3px] block font-bold">{it.label}</span>
-                    <span className="t-body mt-[6px] block font-bold">{it.title}</span>
+                    <span className="t-body mt-[6px] block font-bold">{it.shortTitle ?? it.title}</span>
                   </button>
                 </li>
               );
@@ -516,7 +516,7 @@ export function Card({
                 NB: anything interactive added to this card later needs
                 `relative z-10` to sit above the ::after. */}
             <Link href={href} className="after:absolute after:inset-0 after:content-['']">
-              {item.title}
+              {item.shortTitle ?? item.title}
             </Link>
           </h3>
           <p className="t-body line-clamp-3 min-h-[4.2em]">{item.text}</p>

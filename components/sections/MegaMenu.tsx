@@ -141,7 +141,7 @@ export function MegaMenu({
                 className="bdc-grid items-center py-3"
                 style={{ ["--grid-cols" as string]: 7 }}
               >
-                <span className="t-body col-span-4 font-bold">{item.title}</span>
+                <span className="t-body col-span-4 font-bold">{item.shortTitle ?? item.title}</span>
                 <span className="t-body col-span-2 col-start-5">{item.label}</span>
                 {/* The arrow belongs to the row being previewed, so it reads as
                     "this is the one you are about to open" rather than as five

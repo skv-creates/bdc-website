@@ -123,7 +123,7 @@ export function InitiativeArchive({
               </span>
               <h3 className="t-h03">
                 <a href={href} className="border-b-2 border-transparent transition-colors hover:border-current">
-                  {it.title}
+                  {it.shortTitle ?? it.title}
                 </a>
               </h3>
               <p className="t-body">{it.text}</p>
