@@ -452,23 +452,21 @@ async function galleryImages(urls, slug) {
 }
 
 /**
- * The Slug column, lower-cased. URLs on this site are case-sensitive, so a
- * Slug typed as "...-ethical-AI-2026" would publish an address whose
- * lower-case twin 404s, and the address is permanent once it has shipped. The
- * column stays the editor's, so a mixed-case value is warned about rather
- * than rewritten there.
+ * The Slug column, exactly as typed. URLs on this site are case-sensitive and
+ * permanent once shipped, so the sync never rewrites the column — "BDC-unscripted-01"
+ * has been live with its capitals since September 2026, and lower-casing it
+ * here would 404 every link already shared. A mixed-case value is warned
+ * about instead, so the editor can lower-case it BEFORE the event first ships.
  */
 function urlSlug(raw, nameBg) {
   const value = (raw || "").trim();
-  if (!value) return "";
-  const lower = value.toLowerCase();
-  if (lower !== value) {
+  if (value && value !== value.toLowerCase()) {
     console.warn(
-      `[events] "${nameBg}" has Slug "${value}" — publishing it as "${lower}". ` +
-        `Lower-case the Slug column so Notion and the site agree.`,
+      `[events] "${nameBg}" has Slug "${value}" with capital letters. If this event is not ` +
+        `live yet, lower-case the Slug column now — once shipped the address cannot change.`,
     );
   }
-  return lower;
+  return value;
 }
 
 /** Only reached when the Slug column is empty — see the note on slugify. */
