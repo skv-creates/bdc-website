@@ -275,8 +275,10 @@ export function InitiativeOverlayContent({
 
           {/* "How we work" (737:3149 → 737:3153): a heading row on its own —
               left half, right empty, like the checklist question — then two
-              body-medium columns under it with the 24px paragraph rhythm of
-              the feature column. */}
+              prose columns under it. The frame draws them in body-medium, but
+              like the block under the cover they are plain prose, not the
+              feature column beside a statement, so they take t-body — the
+              designer's call on review, same as that block. */}
           {d.process && (
             <>
               <div className={`${twoUp} py-12 lg:py-20`}>
@@ -284,9 +286,9 @@ export function InitiativeOverlayContent({
               </div>
               <div className={`${twoUp} pb-12`}>
                 {d.process.columns.map((column, i) => (
-                  <div key={i} className="flex flex-col gap-6">
+                  <div key={i} className="flex flex-col gap-5">
                     {column.map((p) => (
-                      <p key={p} className="t-body-lg">
+                      <p key={p} className="t-body">
                         {withEmphasis(p)}
                       </p>
                     ))}

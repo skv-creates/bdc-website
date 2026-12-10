@@ -303,6 +303,15 @@ const BG_MARK = /^\s*(##\s*)?(описание \(bg\)|bg)\s*:?\s*$/i;
  * English copy as a stray final paragraph.
  */
 const IMG_MARK = /^\s*(##\s*)?(images to be used|снимки)\s*:?\s*(\[[^\]]*\])?\s*$/i;
+/**
+ * "[CTA]" — where the editor marks the closing call to action the template
+ * requires. The site renders that block itself (heading, sentence, the two
+ * buttons) under every event, so whatever the editor drafted after the marker
+ * is a stand-in for it, not copy: published, it appeared twice in a row on
+ * Accessible EU. Everything from the marker to the next language or images
+ * marker is dropped.
+ */
+const CTA_MARK = /^\s*\[\s*cta\s*\]\s*:?\s*$/i;
 
 /**
  * Read a picture's caption as alt text, in both languages.
@@ -337,6 +346,8 @@ function splitBody(blocks) {
   const bg = [];
   const en = [];
   const images = [];
+  // The drafted call to action after a "[CTA]" marker goes here and nowhere.
+  const dropped = [];
   let target = bg;
   for (const b of blocks) {
     if (b.type === "image") {
@@ -353,8 +364,8 @@ function splitBody(blocks) {
     const nl = t.indexOf("\n");
     if (nl > 0) {
       const first = t.slice(0, nl).trim();
-      if (IMG_MARK.test(first) || EN_MARK.test(first) || BG_MARK.test(first)) {
-        target = IMG_MARK.test(first) ? images : EN_MARK.test(first) ? en : bg;
+      if (IMG_MARK.test(first) || EN_MARK.test(first) || BG_MARK.test(first) || CTA_MARK.test(first)) {
+        target = IMG_MARK.test(first) ? images : EN_MARK.test(first) ? en : BG_MARK.test(first) ? bg : dropped;
         t = t.slice(nl).trim();
         if (!t) continue;
       }
@@ -362,6 +373,7 @@ function splitBody(blocks) {
     if (IMG_MARK.test(t)) { target = images; continue; }
     if (EN_MARK.test(t)) { target = en; continue; }
     if (BG_MARK.test(t)) { target = bg; continue; }
+    if (CTA_MARK.test(t)) { target = dropped; continue; }
     if (target === images) continue; // captions and stray notes in that block
     target.push(t);
   }
